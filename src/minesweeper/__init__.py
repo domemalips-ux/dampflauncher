@@ -14,8 +14,8 @@ def main() -> None:
     cur_x = 0
     cur_y = 0
 
-    size_x = 4
-    size_y = 4
+    size_x = int(input("Gride Size: "))
+    size_y = size_x                 
     mines = round(size_x*size_y*.15)
     board = generate(size_x,size_y,mines)
 
