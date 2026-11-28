@@ -3,10 +3,12 @@ from time import time
 import sys
 import readchar
 from datetime import timedelta
+import json
+from pathlib import Path
 
 true = True
 false = False
-
+score = None
 
 
 def main() -> None:
@@ -44,6 +46,8 @@ def main() -> None:
         print("mines: "+ str(mines))
         print(show(board,[cur_x,cur_y]), end="")
         if spaces_left == 0: won()
+
+    
 
 def show(board, pos):
     frame = "┌"
@@ -84,6 +88,8 @@ def lost():
 
 def won():
     global start_time
+    global score 
+    score = timedelta(seconds=int(time() - start_time))
     print(f"\ndu hast gewonnen!\ndu hast {timedelta(seconds=int(time() - start_time))} gebraucht")
     sys.exit(1)
 
@@ -118,8 +124,15 @@ def reveal_field(board,x,y,action):
     
     spaces_left -= 1
     return board
+"""
+daten = {
+    "game_keys": "minesweeper",
+    "Highscore": score,
+    "Launch_code": "minesweeper",
+        }
 
-
-
+with open("config.json", "w", encoding="utf-8") as f:
+    json.dump(daten, f, indent=4, ensure_ascii=False)
+"""
 if __name__ == "__main__":
     main()
