@@ -1,4 +1,5 @@
 from minesweeper.gen import *
+from time import time
 import sys
 import readchar
 
@@ -8,19 +9,20 @@ false = False
 
 
 def main() -> None:
-
+    global start
+    start = time
     cur_x = 0
     cur_y = 0
 
-    size_x = 20
-    size_y = 20
-    mines = 20
+    size_x = 4
+    size_y = 4
+    mines = round(size_x*size_y*.15)
     board = generate(size_x,size_y,mines)
 
     global spaces_left
     spaces_left = len(board)*len(board[0]) - mines
 
-    
+    print("\033[H\033[2J\033[3J", end="", flush=True)
     print(show(board,[cur_x,cur_y]))
 
     while True:
@@ -40,6 +42,7 @@ def main() -> None:
         print("\033[H\033[2J\033[3J", end="", flush=True)
         print("mines: "+ str(mines))
         print(show(board,[cur_x,cur_y]), end="")
+        if spaces_left == 0: sys.exit(1)
 
 def show(board, pos):
     frame = "┌"
@@ -77,11 +80,12 @@ def control():
 def lost():
     print("\nda war eine Mine, du hast verloren")
     sys.exit(1)
-
+"""
 def won():
-    print("\ndu hast gewonnen!")
+    global start
+    print("\ndu hast gewonnen!\ndu hast "+ str(time()-start) + " gebraucht")
     sys.exit(1)
-
+"""
 def reveal_field(board,x,y,action):
     global spaces_left
 
@@ -112,7 +116,6 @@ def reveal_field(board,x,y,action):
         board = reveal_field(board,x-1,y-1,false)
     
     spaces_left -= 1
-    if spaces_left == 0: won()
     return board
 
 
