@@ -2,6 +2,7 @@ from minesweeper.gen import *
 from time import time
 import sys
 import readchar
+from datetime import timedelta
 
 true = True
 false = False
@@ -9,8 +10,8 @@ false = False
 
 
 def main() -> None:
-    global start
-    start = time
+    global start_time
+    start_time = time()
     cur_x = 0
     cur_y = 0
 
@@ -42,7 +43,7 @@ def main() -> None:
         print("\033[H\033[2J\033[3J", end="", flush=True)
         print("mines: "+ str(mines))
         print(show(board,[cur_x,cur_y]), end="")
-        if spaces_left == 0: sys.exit(1)
+        if spaces_left == 0: won()
 
 def show(board, pos):
     frame = "┌"
@@ -80,12 +81,12 @@ def control():
 def lost():
     print("\nda war eine Mine, du hast verloren")
     sys.exit(1)
-"""
+
 def won():
-    global start
-    print("\ndu hast gewonnen!\ndu hast "+ str(time()-start) + " gebraucht")
+    global start_time
+    print(f"\ndu hast gewonnen!\ndu hast {timedelta(seconds=int(time() - start_time))} gebraucht")
     sys.exit(1)
-"""
+
 def reveal_field(board,x,y,action):
     global spaces_left
 
